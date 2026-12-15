@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-226-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2262",
+  "ontologySha256": "95b278265f9d85c9258492559c4b5ca9d4b4c4293e85dedf8221fa26d5bfc389",
+  "ontologyMetadataSha256": "fb2934244b7a3555af6f7208151fb036566c8c4e21ef3f90cb3d0ceed00c749c",
+  "sdkTreeSha256": "e00172e8450368fe6e08bf31e7a3e6b406899cb80ec35eddb26ad686b7a3253d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1318474052efba7a4d4a332b9a6e5d1e348b7a17bdc03f1891a7313ee35611d2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8bae82103c24e7f5c16d561fda29ee09a245e40e49fdbd368bcfdb30170983a2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c4c41693ceeb687e1ab0a846099dae111bd8f4bed12cb213f185df204f19ba94"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "e719ce80b4958cd8fd712622d412825b1b04abb0b82175fc83891c3cea94afae"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDispensingGate.ts",
+      "sha256": "d036936e8942b5a2e8188b26d59e9365f9b729c9b7a7bee83ac572633883a132"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateDispensingRobot.ts",
+      "sha256": "41ac36e9667a69495456ad5ae484b58a96b722f41ed52e35c5287211bc771e98"
+    },
+    {
+      "path": "sdk/ontology/actions/flagControlledSubstance.ts",
+      "sha256": "9876aed9b1871dc91abc148118f8405d63d7f0dc3b16028c2c13cf189aa56976"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateDispensingBatch.ts",
+      "sha256": "70fad216c366350e877dcbf3e9897c0552fa2056ab6481de0361ac5bc3414583"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2eaa5241d372b3b5c22d71c75f9f2d89f14de91a3a5f33877a144bd35fe56b22"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d8200314d945cce9e0637f742db853eb68a15d2ec30396ea760cc4f2c8eb47e3"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "53675321d6e22aeeaac85710d045777723fbdf806ad38cab70460cefead1962a"
+    },
+    {
+      "path": "sdk/ontology/objects/DispensingBatch.ts",
+      "sha256": "9b74be75d8d2a7093c1acc8c40d09a310115ed67322abd28f5050bc9fa0d2f3e"
+    },
+    {
+      "path": "sdk/ontology/objects/DispensingRobot.ts",
+      "sha256": "d3c48e9a80503a442bddcfd3fe27f263b085a773245ddbcebf0094c586253629"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "adf0ef4fafbf9f7a2649a5b0ee89122be0c8073591203f73d2ad90b5730dcfe8"
+    },
+    {
+      "path": "sdk/ontology/objects/PharmacistPractitioner.ts",
+      "sha256": "0993baed4040d667e90113a1613fd96d70c232df403e228ad35014d4dd926a23"
+    },
+    {
+      "path": "sdk/ontology/objects/PrescriptionRecord.ts",
+      "sha256": "c55ca4f851da77db339b9c1ba8363ec182e1e4518a08e406db1133c2a5891b45"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
