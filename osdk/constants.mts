@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2262" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-226-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.pharmacypracticeisco2262" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2262" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2262" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Independent Pharmacy Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an ISCO-08 2262 independent pharmacy practice where a dispensing robot performs physical work under a pharmacist governor gate." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/pharmacy-practice-isco-2262-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2262 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2262: cloud-itonami-isco-2262" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2262ToRepositoryAnchor",
+    "fromObject": "Isco2262SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2262ToCanonicalParent",
+    "fromObject": "Isco2262SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2262-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PharmacistPractitioner": "practitionerId",
-  "DispensingRobot": "robotId",
-  "PrescriptionRecord": "prescriptionId",
-  "GovernorGate": "gateId",
-  "DispensingBatch": "batchId",
-  "AuditLedgerEntry": "entryId"
+  "Isco2262SchemeEntry": "schemeEntryId",
+  "Isco2262ConceptNode": "conceptNodeId",
+  "Isco2262CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2262Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-dispensing-gate": {
-    "objectType": "GovernorGate",
-    "primaryKey": "gateId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2262SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "initiate-dispensing-batch": {
-    "objectType": "DispensingBatch",
-    "primaryKey": "batchId"
+  "register-concept-node": {
+    "objectType": "Isco2262ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "calibrate-dispensing-robot": {
-    "objectType": "DispensingRobot",
-    "primaryKey": "robotId"
-  },
-  "flag-controlled-substance": {
-    "objectType": "PrescriptionRecord",
-    "primaryKey": "prescriptionId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2262CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

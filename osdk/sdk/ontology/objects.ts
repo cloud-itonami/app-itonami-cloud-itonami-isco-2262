@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { DispensingBatch } from './objects/DispensingBatch.js';
-export { DispensingRobot } from './objects/DispensingRobot.js';
-export { GovernorGate } from './objects/GovernorGate.js';
-export { PharmacistPractitioner } from './objects/PharmacistPractitioner.js';
-export { PrescriptionRecord } from './objects/PrescriptionRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2262ConceptNode } from './objects/Isco2262ConceptNode.js';
+export { Isco2262CrosswalkEdge } from './objects/Isco2262CrosswalkEdge.js';
+export { Isco2262Receipt } from './objects/Isco2262Receipt.js';
+export { Isco2262SchemeEntry } from './objects/Isco2262SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
