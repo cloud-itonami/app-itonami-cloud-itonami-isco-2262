@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispensingRobot } from './DispensingRobot.js';
-import type { PrescriptionRecord } from './PrescriptionRecord.js';
+import type { Isco2262ConceptNode } from './Isco2262ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DispensingBatch {
+export namespace Isco2262CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'itemCount'
-    | 'packagingCompleted'
-    | 'robotId'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredPrescriptions: PrescriptionRecord.ObjectSet;
-    readonly executedBatches: DispensingRobot.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2262ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace DispensingBatch {
     /**
      *   property status: active
      *
-     *   display name: 'ItemCount'
+     *   display name: 'MappingRelation'
      */
-    readonly itemCount: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackagingCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly packagingCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace DispensingBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DispensingBatch, DispensingBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2262CrosswalkEdge, Isco2262CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DispensingBatch.Props = keyof DispensingBatch.Props,
-  > = $Osdk.Instance<DispensingBatch, OPTIONS, K>;
+    K extends keyof Isco2262CrosswalkEdge.Props = keyof Isco2262CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2262CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DispensingBatch.Props = keyof DispensingBatch.Props,
+    K extends keyof Isco2262CrosswalkEdge.Props = keyof Isco2262CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DispensingBatch extends $ObjectTypeDefinition {
+export interface Isco2262CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DispensingBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isco2262CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DispensingBatch.ObjectSet;
-    props: DispensingBatch.Props;
-    linksType: DispensingBatch.Links;
-    strictProps: DispensingBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'DispensingBatch';
-    description: 'A batch of dispensing operations executed by the robot, tracked through the governor gate pipeline.';
-    displayName: 'Dispensing Batch';
+    objectSet: Isco2262CrosswalkEdge.ObjectSet;
+    props: Isco2262CrosswalkEdge.Props;
+    linksType: Isco2262CrosswalkEdge.Links;
+    strictProps: Isco2262CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2262CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2262 concepts to external registries.';
+    displayName: 'ISCO-2262 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,42 @@ export interface DispensingBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredPrescriptions: $ObjectMetadata.Link<PrescriptionRecord, true>;
-      executedBatches: $ObjectMetadata.Link<DispensingRobot, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2262ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface DispensingBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ItemCount'
+       *   display name: 'MappingRelation'
        */
-      itemCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackagingCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      packagingCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface DispensingBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DispensingBatch';
+    rid: 'ri.Isco2262CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DispensingBatch = {
+export const Isco2262CrosswalkEdge = {
   type: 'object',
-  apiName: 'DispensingBatch',
+  apiName: 'Isco2262CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DispensingBatch',
+    rid: 'ri.Isco2262CrosswalkEdge',
   },
-} satisfies DispensingBatch & { internalDoNotUseMetadata: { rid: string } } as DispensingBatch;
+} satisfies Isco2262CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2262CrosswalkEdge;

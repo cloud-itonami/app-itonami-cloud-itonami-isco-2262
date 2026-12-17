@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PharmacistPractitioner } from './PharmacistPractitioner.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco2262SchemeEntry } from './Isco2262SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorGate {
+export namespace Isco2262Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateId'
-    | 'gateLevel'
     | 'governanceStatus'
-    | 'governedByPractitionerId'
-    | 'lastReviewedAt'
-    | 'requiresSignOff'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedGates: PharmacistPractitioner.ObjectSet;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2262SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,39 +64,45 @@ export namespace GovernorGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateLevel'
-     */
-    readonly gateLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernedByPractitionerId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governedByPractitionerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequiresSignOff'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresSignOff: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace GovernorGate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorGate, GovernorGate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2262Receipt, Isco2262Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorGate.Props = keyof GovernorGate.Props,
-  > = $Osdk.Instance<GovernorGate, OPTIONS, K>;
+    K extends keyof Isco2262Receipt.Props = keyof Isco2262Receipt.Props,
+  > = $Osdk.Instance<Isco2262Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorGate.Props = keyof GovernorGate.Props,
+    K extends keyof Isco2262Receipt.Props = keyof Isco2262Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorGate extends $ObjectTypeDefinition {
+export interface Isco2262Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorGate';
-  primaryKeyApiName: 'gateId';
+  apiName: 'Isco2262Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorGate.ObjectSet;
-    props: GovernorGate.Props;
-    linksType: GovernorGate.Links;
-    strictProps: GovernorGate.StrictProps;
-    requiredProps: 'gateId';
-    apiName: 'GovernorGate';
-    description: 'A governance checkpoint that gates high-risk or safety-critical dispensing actions requiring human sign-off.';
-    displayName: 'Pharmacist Governor Gate';
+    objectSet: Isco2262Receipt.ObjectSet;
+    props: Isco2262Receipt.Props;
+    linksType: Isco2262Receipt.Links;
+    strictProps: Isco2262Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2262Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2262.';
+    displayName: 'ISCO-2262 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +160,24 @@ export interface GovernorGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedGates: $ObjectMetadata.Link<PharmacistPractitioner, true>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2262SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,39 +199,45 @@ export interface GovernorGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateLevel'
-       */
-      gateLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernedByPractitionerId'
+       *   display name: 'OntologyVerificationState'
        */
-      governedByPractitionerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'ReceiptId'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresSignOff'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresSignOff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface GovernorGate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorGate';
+    rid: 'ri.Isco2262Receipt';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorGate = {
+export const Isco2262Receipt = {
   type: 'object',
-  apiName: 'GovernorGate',
+  apiName: 'Isco2262Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorGate',
+    rid: 'ri.Isco2262Receipt',
   },
-} satisfies GovernorGate & { internalDoNotUseMetadata: { rid: string } } as GovernorGate;
+} satisfies Isco2262Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2262Receipt;
